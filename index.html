@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The New Rule of Supply Chain | decision44</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════
+     SHARED SVG FILTERS (hidden)
+     ════════════════════════════════════════════════════════════ -->
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <filter id="turb1" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" numOctaves="3" seed="1" result="noise">
+        <animate attributeName="baseFrequency" values="0.012;0.018;0.012" dur="20s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="60" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="turb2" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" numOctaves="2" seed="5" result="noise">
+        <animate attributeName="baseFrequency" values="0.015;0.022;0.015" dur="25s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="50" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="turb3" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" numOctaves="4" seed="9" result="noise">
+        <animate attributeName="baseFrequency" values="0.01;0.016;0.01" dur="18s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="70" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="progress" id="prog"></div>
+<div class="counter" id="ctr">01 / 07</div>
+<nav class="dots" id="dots"></nav>
+<!-- Slide transition flash — radial burst that bridges instant cuts -->
+<div class="slide-flash" id="slideFlash"></div>
+<!-- Fullscreen prompt overlay — click or press F to enter presentation mode -->
+<div class="fs-prompt" id="fsPrompt">
+  <div class="fs-prompt-icon">
+    <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+  </div>
+  <div class="fs-prompt-text">Click to enter presentation mode</div>
+  <div class="fs-prompt-hint">or press F</div>
+</div>
+
+<div class="deck" id="deck">
+
+<!-- ══════════════════════════════════════════════════════════════
+     sOpen — BLINKING CURSOR / TYPING
+     Dark. No stars. Cursor blinks, then types on trigger.
+     ══════════════════════════════════════════════════════════════ -->
+<section class="s" id="sOpen" data-transition-out="crunch">
+  <div class="sc flex-col-center" >
+    <div class="open-line" id="openLine1">
+      <span class="typed" id="openTyped1"></span>
+      <span class="open-cursor" id="openCursor1"></span>
+    </div>
+    <div class="open-line open-line-2" id="openLine2" style="opacity:0;">
+      <span class="typed" id="openTyped2"></span>
+      <span class="open-cursor" id="openCursor2" style="visibility:hidden;"></span>
+    </div>
+  </div>
+  <div class="foot"><div class="d44">decision44</div></div>
+</section>
+
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     s1 — THE PATTERN
+     ══════════════════════════════════════════════════════════════ -->
+<section class="s" id="s1" data-transition-out="zoom">
+  <!-- Ambient star field behind content -->
+  <canvas id="starfield2" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;" role="img" aria-label="Animated background stars"></canvas>
+  <!-- Warp time-travel overlay -->
+  <div class="warp-overlay" id="warpOverlay">
+    <canvas class="warp-canvas" id="warpCanvas" role="img" aria-label="Warp speed tunnel animation"></canvas>
+  </div>
+  <div class="warp-flash" id="warpFlash"></div>
+  <div class="step-year" id="stepYear"></div>
+  <!-- 2% overlay — appears at step 6 -->
+  <div class="step-overlay" id="twoPercentOverlay">
+    <div class="mega" style="font-size:clamp(9rem,14vw,13rem);color:var(--white);letter-spacing:-10px;">2%</div>
+    <div style="width:80px;height:2px;margin:2rem auto 0;background:var(--g600);"></div>
+    <p class="label" style="margin-top:1.2rem;color:var(--g400);letter-spacing:4px;">Signal-to-Action Ratio</p>
+  </div>
+  <!-- AI overlay — appears at step 7 -->
+  <div class="step-overlay" id="aiOverlay">
+    <div class="ai-hero">AI</div>
+    <div class="ai-subtitle">The sixth breakthrough.</div>
+  </div>
+  <div class="sc flex-col-center" >
+    <div class="hero hero-lg r" style="margin-bottom:.8rem;">The Pattern</div>
+    <p class="sub r d1" style="color:var(--g400);margin-bottom:0;">Five breakthroughs that rewired the world —&nbsp;and&nbsp;one&nbsp;that&nbsp;connected&nbsp;it.</p>
+    <div class="timeline r d2" id="timeline">
+      <div class="tl-nodes">
+        <div class="tl-node" data-tl="0"><div class="tl-dot"></div><div class="tl-era">Agriculture</div><div class="tl-year">~10,000 BC</div></div>
+        <div class="tl-node" data-tl="1"><div class="tl-dot"></div><div class="tl-era">Industrial Rev.</div><div class="tl-year">1760s</div></div>
+        <div class="tl-node" data-tl="2"><div class="tl-dot"></div><div class="tl-era">Electricity</div><div class="tl-year">1880s</div></div>
+        <div class="tl-node" data-tl="3"><div class="tl-dot"></div><div class="tl-era">Shipping Container</div><div class="tl-year">1956</div></div>
+        <div class="tl-node" data-tl="4"><div class="tl-dot"></div><div class="tl-era">Internet</div><div class="tl-year">1990s</div></div>
+        <div class="tl-node p44-node" data-tl="5"><div class="tl-brand">project44</div><div class="tl-dot"></div><div class="tl-era">Global Sync</div><div class="tl-year">2014</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div class="d44">decision44</div></div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     s6 — THE THREE DISTANCES (single slide, 6 internal steps)
+     Step 0: Overview — all lines animate in
+     Step 1: Truth highlighted + annotation
+     Step 2: Decision highlighted + annotation
+     Step 3: Action highlighted + annotation (enhanced)
+     Step 4: Mapping — which breakthroughs shortened which distance
+     Step 5: Convergence — merge beam
+     ══════════════════════════════════════════════════════════════ -->
+<section class="s" id="s6">
+  <!-- Subtle radial depth glow — no colored clouds -->
+  <div id="s6Aurora" style="position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(0,114,236,.04) 0%,rgba(0,40,80,.02) 40%,transparent 70%);
+    transition:transform 1.2s cubic-bezier(.4,0,.2,1),opacity .8s ease .3s;transform-origin:75% 50%;">
+  </div>
+  <div class="sc dist-split">
+    <div class="distances-container" id="distancesContainer">
+      <div class="dist-header">
+        <div class="label blue r" style="letter-spacing:3px;">The Three Distances</div>
+      </div>
+      <div class="dist-line-group">
+        <div class="dist-row r" data-dist="truth">
+          <div class="dist-label">Truth</div>
+          <div class="dist-line"></div>
+          <div class="dist-annotation">How long before your systems know the world has changed?</div>
+        </div>
+        <div class="dist-row r d1" data-dist="decision">
+          <div class="dist-label">Decision</div>
+          <div class="dist-line"></div>
+          <div class="dist-annotation">How long before you can determine your next move?</div>
+        </div>
+        <div class="dist-row r d2" data-dist="action">
+          <div class="dist-label">Action</div>
+          <div class="dist-line"></div>
+          <div class="dist-annotation">How long until something actually happens in the physical world?</div>
+        </div>
+      </div>
+      <div class="dist-footer r d3">Your true lead time is the sum of all three.</div>
+      <div class="dist-map-footer" id="distMapFooter">AI collapses all three.</div>
+      <div class="dist-merge-beam" id="distMergeBeam">
+        <div class="beam-trust-label" id="beamTrustLabel">Agency is a dial you control</div>
+        <span class="beam-counter" id="distRatioCounter">2%</span>
+        <div class="beam-dot" id="distTrustDot"></div>
+        <div class="beam-ticks">
+          <div class="beam-tick-mark" style="left:0;"></div>
+          <div class="beam-tick-mark" style="left:100%;"></div>
+        </div>
+        <div class="beam-subtitle">Signal-to-Action Ratio</div>
+      </div>
+    </div>
+    <canvas id="distCanvas" class="dist-canvas r d2" role="img" aria-label="Animated network graph showing nodes and connections"></canvas>
+  </div>
+  <div class="foot"><div class="d44">decision44</div></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     s7 — THE PROVOCATION
+     Stark black. No aurora. No canvas. Temperature drop.
+     ══════════════════════════════════════════════════════════════ -->
+<section class="s" id="s7">
+  <div class="bg-glow-aurora" style="opacity:0.6;"></div>
+  <div class="sc flex-col-center">
+    <div class="mega r" style="font-size:clamp(5rem,9vw,9rem);letter-spacing:-4px;line-height:0.9;">
+      The bottleneck is not<br><span class="grad-bc">technology.</span>
+    </div>
+  </div>
+  <div class="foot"><div class="d44">decision44</div></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     s9 — THE LAST GENERATION
+     Left-aligned statement. Warm aurora.
+     ══════════════════════════════════════════════════════════════ -->
+<section class="s" id="s9">
+  <!-- Subtle radial depth glow -->
+  <div class="bg-glow-aurora"></div>
+  <div class="sc">
+    <div class="grid-2-col">
+      <div style="text-align:left;">
+        <div class="mega r" style="font-size:clamp(5rem,8vw,8rem);letter-spacing:-4px;line-height:0.85;margin-bottom:2rem;">
+          <span class="grad-wbc">Last</span><br>Generation.
+        </div>
+        <p class="sub r d1" style="font-size:clamp(1.5rem,2vw,2.5rem);font-weight:300;color:var(--g400);line-height:1.4;">We are the last generation<br>to manage only humans.</p>
+      </div>
+      <canvas id="orgCanvas" class="r d2" style="width:100%;height:60vh;display:block;" role="img" aria-label="Organizational tree structure with data signals flowing"></canvas>
+    </div>
+  </div>
+  <div class="foot"><div class="d44">decision44</div></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     s10 — DON'T REACT. EXECUTE.
+     Bookend to s0 — same deep-space star field + subtle nebula.
+     ══════════════════════════════════════════════════════════════ -->
+<section class="s" id="s10">
+  <!-- Star field — matches s0 hero canvas -->
+  <canvas class="cta-stars" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;" role="img" aria-label="Animated deep space star field"></canvas>
+  <!-- Subtle radial depth glow — matches s0 -->
+  <div class="bg-glow-aurora" style="z-index:1;"></div>
+  <div class="sc flex-col-center" style="display:flex;flex-direction:column;align-items:center;text-align:center;z-index:2;">
+    <div class="hero r" style="font-size:clamp(4.5rem,8vw,7.5rem);font-weight:900;letter-spacing:-5px;text-transform:uppercase;">
+      <span class="grad-wbc">Don't React.</span><br><span class="grad-wbc">Execute.</span>
+    </div>
+    <div class="r d1" style="width:200px;height:2px;margin:2.5rem auto;background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 24px rgba(0,114,236,.5),0 0 50px rgba(0,212,255,.2);"></div>
+    <p class="r d2" style="font-size:clamp(1rem,1.2vw,1.15rem);color:var(--g200);line-height:1.85;font-weight:300;max-width:600px;">Every signal, every decision, every action —<br>closing in real time. This is what we're building together.</p>
+  </div>
+  <div class="foot"><div class="d44">decision44</div></div>
+</section>
+
+</div><!-- /deck -->
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
